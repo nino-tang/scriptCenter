@@ -1,15 +1,33 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T00:54:05.481Z",
+  "generatedAt": "2026-12-21T01:06:18.632Z",
   "sources": [
     {
-      "id": "example-source",
+      "id": "example-api",
+      "kind": "api",
+      "version": "1.0.0",
+      "name": "示例站点（JSON API）",
+      "description": "下载后把 baseUrl / allowedDomains / request.url 改成目标接口，再改 JSONPath。fields 里的字符串默认取标量；数组字段（如 $.data.actors[*].name）写成 [*] 即多值。",
+      "path": "rules/example-api.source.json",
+      "sha256": "56a9b4cb792145552168d0420e88e1014c3930a1849a138072bec4005eb5e1de"
+    },
+    {
+      "id": "example-crawler",
       "kind": "script",
       "version": "1.0.0",
-      "name": "示例脚本源",
-      "description": "离线示例，演示脚本头部与索引生成（域名指向 example.com，仅作书写参考）",
-      "path": "scripts/example-source.user.js",
-      "sha256": "d027f7012dbd8c7ee61c18b3d80c6d385c1701d2c1a024b969a2022b382019cb"
+      "name": "示例爬虫源（离线样例）",
+      "description": "示例爬虫脚本源（离线样例），演示脚本头部与 ctx 沙箱 API",
+      "path": "scripts/example-crawler.user.js",
+      "sha256": "7a0ec6f6732cf6df454b455d06402a2c7903a3531ace846549714e0e4b013bdc"
+    },
+    {
+      "id": "example-html",
+      "kind": "html",
+      "version": "1.0.0",
+      "name": "示例站点（HTML 页面）",
+      "description": "下载后把 baseUrl / allowedDomains 改成目标站，再按页面结构调整选择器。search.items.row 是搜索结果里每条结果的容器选择器；detail.fields 的键名不要改，只改 selector。",
+      "path": "rules/example-html.source.json",
+      "sha256": "a46ac80aff5eac1c2c3d920626dc14c28017c03b036e09b42fd8b7729905b52d"
     }
   ]
 }

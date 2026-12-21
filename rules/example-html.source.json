@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "example-html",
+  "name": "示例站点（HTML 页面）",
+  "version": "1.0.0",
+  "author": "media-studio",
+  "type": "html",
+  "description": "下载后把 baseUrl / allowedDomains 改成目标站，再按页面结构调整选择器。search.items.row 是搜索结果里每条结果的容器选择器；detail.fields 的键名不要改，只改 selector。",
+  "baseUrl": "https://example.com",
+  "allowedDomains": ["example.com"],
+  "supports": ["standard", "fc2", "heyzo"],
+  "priority": 50,
+  "network": { "timeoutMs": 15000, "minIntervalMs": 2000, "retry": 2 },
+  "search": {
+    "method": "GET",
+    "url": "/search?q={{dvdId}}",
+    "items": { "row": { "selector": ".movie-item" } },
+    "id": { "selector": ".code", "attr": "text" },
+    "detailUrl": { "selector": "a", "attr": "href" }
+  },
+  "detail": {
+    "fields": {
+      "dvdId": { "selector": ".code", "attr": "text" },
+      "title": { "selector": "h1.title", "cleaners": ["trim"] },
+      "titleZh": { "selector": ".title-zh", "cleaners": ["trim"] },
+      "plot": { "selector": ".plot", "cleaners": ["stripHtml", "trim"] },
+      "releaseDate": { "selector": ".meta .date", "cleaners": ["date"] },
+      "durationMin": { "selector": ".meta .duration", "cleaners": ["duration"] },
+      "studio": { "selector": ".studio a", "cleaners": ["trim"] },
+      "label": { "selector": ".label a", "cleaners": ["trim"] },
+      "series": {
+        "selector": ".series a",
+        "cleaners": ["trim"],
+        "alternateSelectors": [{ "selector": ".series-name" }]
+      },
+      "rating": { "selector": ".score", "cleaners": ["trim"] },
+      "actresses": {
+        "selector": ".actress a",
+        "multiple": true,
+        "cleaners": ["trim", "unique"]
+      },
+      "genres": {
+        "selector": ".tags a",
+        "multiple": true,
+        "cleaners": ["trim", "unique"]
+      }
+    },
+    "assets": {
+      "poster": { "selector": ".cover img", "attr": "src" },
+      "stills": { "selector": ".gallery img", "attr": "src", "multiple": true }
+    }
+  }
+}
