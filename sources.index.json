@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T03:16:46.891Z",
+  "generatedAt": "2026-12-21T11:13:12.783Z",
   "sources": [
     {
       "id": "example-api",
@@ -55,6 +55,42 @@
       "description": "JavLibrary 刮削源脚本：识别码搜索精确匹配番号 → 详情页字段（识别码/发行日期/长度/导演/制作商/发行商/评分/类别/演员）、海报与剧照",
       "path": "scripts/javlibrary-script.user.js",
       "sha256": "8c1e28055c6d4527246a6965fa8da8ccae80bd1245c63753a40d81bdd5ee9696"
+    },
+    {
+      "id": "legsjapan-ggjav",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "LEGSJAPAN · GGJAV（脚本）",
+      "description": "LEGSJAPAN 多资源刮削：GGJAV 搜索 Legs-Japan 番号并校验详情页番號，取中文女优名、类别与封面图",
+      "path": "scripts/legsjapan-ggjav.user.js",
+      "sha256": "8162ff61475d72c666c0ba6ba8ad481372f1706399101f45dc9f8431df8c0d7c"
+    },
+    {
+      "id": "legsjapan-javcup",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "LEGSJAPAN · JavCup（脚本）",
+      "description": "LEGSJAPAN 多资源刮削：JavCup 搜索下划线番号（LEGSJAPAN_909）并解析详情页演出者与系列",
+      "path": "scripts/legsjapan-javcup.user.js",
+      "sha256": "f4c9e3a436935f24ce6d41800014df2a999b9e80e341bc4d2dd5ae627fe4ae07"
+    },
+    {
+      "id": "legsjapan-javdb",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "LEGSJAPAN · JavDB（脚本）",
+      "description": "LEGSJAPAN 多资源刮削：JavDB 搜索页按番号精确匹配，取中文标题、发行日期、评分与封面图",
+      "path": "scripts/legsjapan-javdb.user.js",
+      "sha256": "f3e4df76e47f182d3fa523133679b9e1780ecd9cf46786a9984e8920708c4368"
+    },
+    {
+      "id": "legsjapan-official",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "LEGSJAPAN · 官方站（脚本）",
+      "description": "LEGSJAPAN 官方站刮削：内置番号→场景索引并实时抓取女优页，解析标题/女优/标签，收集官方场景大图、剧照与预览视频",
+      "path": "scripts/legsjapan-official.user.js",
+      "sha256": "173ec3d7c873a571c397d5672ac8c4c609b43d4603db58254d2156f0a5c8cd2d"
     }
   ]
 }
