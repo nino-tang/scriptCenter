@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T13:12:58.889Z",
+  "generatedAt": "2026-12-21T13:29:51.870Z",
   "sources": [
     {
       "id": "example-api",
@@ -118,6 +118,42 @@
       "description": "LEGSJAPAN 官方站刮削：内置番号→场景索引并实时抓取女优页，解析标题/女优/标签，收集官方场景大图、剧照与预览视频",
       "path": "scripts/legsjapan-official.user.js",
       "sha256": "173ec3d7c873a571c397d5672ac8c4c609b43d4603db58254d2156f0a5c8cd2d"
+    },
+    {
+      "id": "paco-ggjav",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "PACOPACOMAMA · GGJAV（脚本）",
+      "description": "PACOPACOMAMA 多源刮削：GGJAV 搜索精确匹配 Paco 番号与详情页，取日文标题、女优、类别与高清封面",
+      "path": "scripts/paco-ggjav.user.js",
+      "sha256": "407e9be8fdaa25a20ee5bc972601cfe1e1a2343d3f4297e55fbe78f12c668cfb"
+    },
+    {
+      "id": "paco-javcup",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "PACOPACOMAMA · JavCup（脚本）",
+      "description": "PACOPACOMAMA 多源刮削：JavCup 详情页取中文标题、发行日期、时长、女优、中文标签与高清封面/背景图",
+      "path": "scripts/paco-javcup.user.js",
+      "sha256": "4caaec5d475467c3ff6cf29f845f3fdba05d11d5b11b643345567951c2ab69a5"
+    },
+    {
+      "id": "paco-javmenu",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "PACOPACOMAMA · JavMenu（脚本）",
+      "description": "PACOPACOMAMA 多源刮削：JavMenu 搜索页按 DateCode 精确匹配，取日文标题、发行日期与封面（图片可走代理）",
+      "path": "scripts/paco-javmenu.user.js",
+      "sha256": "0d165bef56b20a953aa334cd89463620a8814ef998c18635b33e3bffa74610d7"
+    },
+    {
+      "id": "paco-official",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "PACOPACOMAMA · 官方站（脚本）",
+      "description": "PACOPACOMAMA 官方站刮削：movie_details API 取日文标题、发行日期、时长、女优、类别、系列与简介，movie_galleries 取公开高清剧照，附官方封面与预览视频",
+      "path": "scripts/paco-official.user.js",
+      "sha256": "0dec2b630985dafeb7338cafe469ef6e53ecacc2fcd27003dc6cfe3c58715a11"
     }
   ]
 }
