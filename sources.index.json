@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T03:04:24.440Z",
+  "generatedAt": "2026-12-21T03:16:24.149Z",
   "sources": [
     {
       "id": "example-api",
@@ -46,6 +46,15 @@
       "description": "JavDB 刮削源脚本：由 mediaStudio 内置 JavDB 适配器抽出，支持搜索页精确匹配番号并解析详情页",
       "path": "scripts/javdb-script.user.js",
       "sha256": "cb7b71e9d164f45adee6901b9a24589ffdf96768bc786c1080fccb5d97502755"
+    },
+    {
+      "id": "javlibrary-script",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "JavLibrary（脚本）",
+      "description": "JavLibrary 刮削源脚本：识别码搜索精确匹配番号 → 详情页字段（识别码/发行日期/长度/导演/制作商/发行商/评分/类别/演员）、海报与剧照",
+      "path": "scripts/javlibrary-script.user.js",
+      "sha256": "8c1e28055c6d4527246a6965fa8da8ccae80bd1245c63753a40d81bdd5ee9696"
     }
   ]
 }

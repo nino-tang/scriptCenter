@@ -22,7 +22,8 @@ scriptCenter/
 │  ├─ README.md                      ← 脚本编写规则（UserScript 头 / ctx / 错误码）
 │  ├─ example-crawler.user.js        ← 示例（导入向导模板 crawler.user.js 副本）
 │  ├─ javdb-script.user.js           ← JavDB（内置 JavDB 适配器抽出的脚本源，id: javdb-script）
-│  └─ jav321-script.user.js          ← Jav321（内置 Jav321 适配器抽出的脚本源，id: jav321-script）
+│  ├─ jav321-script.user.js          ← Jav321（内置 Jav321 适配器抽出的脚本源，id: jav321-script）
+│  └─ javlibrary-script.user.js      ← JavLibrary（按站点页面结构新写的脚本源，id: javlibrary-script）
 └─ rules/                            ← 规则源（*.source.json）
    ├─ README.md                      ← 规则编写规则（HTML / API / 清洗器 / 错误码）
    ├─ example-html.source.json       ← 示例（导入向导模板 html.source.json 副本）
@@ -35,6 +36,9 @@ scriptCenter/
 |---|---|---|---|
 | `scripts/javdb-script.user.js` | `javdb-script` | `javdb`（`crates/scrape/src/sources/javdb.rs`） | GET 搜索页按番号精确匹配（字母数字大写后相等）→ 详情面板字段、封面、剧照（≤ 20 张）；`@supports standard,fc2`，`@priority 10`，`@interval 2000` |
 | `scripts/jav321-script.user.js` | `jav321-script` | `jav321`（`crates/scrape/src/sources/jav321.rs`） | POST `/search`（`sn=番号`）解析详情面板字段、海报、fanart、预览视频；`@supports standard,amateur,date_code,heyzo,tokyo_hot,kin8`，`@priority 30`，`@interval 2000` |
+| `scripts/javlibrary-script.user.js` | `javlibrary-script` | 内置 `javlibrary`（当前 `Blocked 403`，无适配器） | `GET /{lang}/vl_searchbyid.php?keyword=番号` 精确匹配 `.video .id`（目标未写零兼容站点补零，目标带零严格）→ 详情页 `#video_info` 字段（识别码/发行日期/长度/导演/制作商/发行商/评分/类别/演员）、`#video_jacket_img` 海报、`div.previewthumbs a` 剧照（≤20）；`@supports standard`，`@priority 90`，`@interval 3000` |
+
+- `javlibrary-script` 注意：JavLibrary 套 Cloudflare 人机验证（`Just a moment...`），普通 HTTP 客户端常被 403 挑战拦截（内置源也因此标记 403 Blocked）；脚本会明确抛 `E_BLOCKED`，需在可直连的网络、可用镜像（`ctx.config.mirrors[0]`，自定义域名要补进 `@domain`）或完成验证的出口上使用。
 
 - 脚本 `id` 刻意不与内置源同名：软件注册动态源时拒绝覆盖内置 ID（`javdb` / `jav321` 受保护），同名会注册失败。
 - 两个脚本均已用内置适配器的离线 fixture（IPX-535 / SSIS-001 / 搜索未命中）跑通脚本沙箱 `fetchMovie` → `RawMovie` 映射；站点改版时同步修改脚本并递增 `@version`。
