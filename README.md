@@ -20,12 +20,25 @@ scriptCenter/
 ├─ tools/build-index.mjs             ← 索引生成脚本（Node 20+）
 ├─ scripts/                          ← 爬虫脚本（*.user.js）
 │  ├─ README.md                      ← 脚本编写规则（UserScript 头 / ctx / 错误码）
-│  └─ example-crawler.user.js        ← 示例（导入向导模板 crawler.user.js 副本）
+│  ├─ example-crawler.user.js        ← 示例（导入向导模板 crawler.user.js 副本）
+│  ├─ javdb-script.user.js           ← JavDB（内置 JavDB 适配器抽出的脚本源，id: javdb-script）
+│  └─ jav321-script.user.js          ← Jav321（内置 Jav321 适配器抽出的脚本源，id: jav321-script）
 └─ rules/                            ← 规则源（*.source.json）
    ├─ README.md                      ← 规则编写规则（HTML / API / 清洗器 / 错误码）
    ├─ example-html.source.json       ← 示例（导入向导模板 html.source.json 副本）
    └─ example-api.source.json        ← 示例（导入向导模板 api.source.json 副本）
 ```
+
+## 内置源脚本（从 mediaStudio 内置适配器抽出）
+
+| 脚本 | `id` | 对应内置源 | 说明 |
+|---|---|---|---|
+| `scripts/javdb-script.user.js` | `javdb-script` | `javdb`（`crates/scrape/src/sources/javdb.rs`） | GET 搜索页按番号精确匹配（字母数字大写后相等）→ 详情面板字段、封面、剧照（≤ 20 张）；`@supports standard,fc2`，`@priority 10`，`@interval 2000` |
+| `scripts/jav321-script.user.js` | `jav321-script` | `jav321`（`crates/scrape/src/sources/jav321.rs`） | POST `/search`（`sn=番号`）解析详情面板字段、海报、fanart、预览视频；`@supports standard,amateur,date_code,heyzo,tokyo_hot,kin8`，`@priority 30`，`@interval 2000` |
+
+- 脚本 `id` 刻意不与内置源同名：软件注册动态源时拒绝覆盖内置 ID（`javdb` / `jav321` 受保护），同名会注册失败。
+- 两个脚本均已用内置适配器的离线 fixture（IPX-535 / SSIS-001 / 搜索未命中）跑通脚本沙箱 `fetchMovie` → `RawMovie` 映射；站点改版时同步修改脚本并递增 `@version`。
+- 支持 `ctx.config.mirrors[0]` 自定义站点根、`ctx.config.referer` 自定义 Referer；自定义镜像域名需自行补到 `@domain`。
 
 ## 编写一个源
 

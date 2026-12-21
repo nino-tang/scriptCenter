@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T02:34:31.491Z",
+  "generatedAt": "2026-12-21T03:03:59.195Z",
   "sources": [
     {
       "id": "example-api",
@@ -28,6 +28,24 @@
       "description": "下载后把 baseUrl / allowedDomains 改成目标站，再按页面结构调整选择器。search.items.row 是搜索结果里每条结果的容器选择器；detail.fields 的键名不要改，只改 selector。",
       "path": "rules/example-html.source.json",
       "sha256": "a46ac80aff5eac1c2c3d920626dc14c28017c03b036e09b42fd8b7729905b52d"
+    },
+    {
+      "id": "jav321-script",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "Jav321（脚本）",
+      "description": "Jav321 刮削源脚本：由 mediaStudio 内置 Jav321 适配器抽出，POST 搜索直接解析详情面板",
+      "path": "scripts/jav321-script.user.js",
+      "sha256": "cc17ed231017cd189cbe5d447f5af8a10fa34f97659ed15be69ede33fe61d443"
+    },
+    {
+      "id": "javdb-script",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "JavDB（脚本）",
+      "description": "JavDB 刮削源脚本：由 mediaStudio 内置 JavDB 适配器抽出，支持搜索页精确匹配番号并解析详情页",
+      "path": "scripts/javdb-script.user.js",
+      "sha256": "cb7b71e9d164f45adee6901b9a24589ffdf96768bc786c1080fccb5d97502755"
     }
   ]
 }
