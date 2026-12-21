@@ -22,7 +22,7 @@
 //     剧照/封面源站 c0.jdbstatic.com 对部分代理出口会返回 Cloudflare 403，
 //     因此默认把图片改写为 wsrv.nl 图片代理；如你的网络可直连源站，可在源配置里设置
 //     {"imageProxy":"off"} 关闭改写，或 {"imageProxy":"https://your-proxy/?url="} 自建。
-//  3. 中文标题、系列与标签由 fc2-javcup 补全源并行合并，GGJAV/官方源作为备用。
+//  3. 中文标题、系列与标签由 fc2-javcup 补全源并行合并，GGJAV 作为备用兜底源。
 
 (function () {
   "use strict";

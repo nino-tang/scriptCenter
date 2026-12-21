@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T13:12:02.695Z",
+  "generatedAt": "2026-12-21T13:12:37.916Z",
   "sources": [
     {
       "id": "example-api",
@@ -36,7 +36,7 @@
       "name": "FC2 · GGJAV（脚本）",
       "description": "FC2 多资源刮削：GGJAV 搜索（按数字）与详情页，取日文标题、类别与高清封面",
       "path": "scripts/fc2-ggjav.user.js",
-      "sha256": "397c2224f0dcd9ab0f08322e320f31bca03f6d7acb122db7278e7d7b9492a1b8"
+      "sha256": "c3eabbf96a9350a0893602fb637f838c2a03ef47cd477254bf65226f2485e7aa"
     },
     {
       "id": "fc2-javcup",
@@ -54,7 +54,7 @@
       "name": "FC2 · JavMenu（脚本）",
       "description": "FC2 多资源刮削：JavMenu 详情页取日文原题、发行日期、时长、女优、类别与官方剧照",
       "path": "scripts/fc2-javmenu.user.js",
-      "sha256": "c10cf8ee80dd61a6e4fe47447942c8b7119d6ddbcbb4dab252a8c2b469d86d64"
+      "sha256": "fe5634b422cc249166dd9285043ae308fee47d6a914b0408ae2aec56f2b483ff"
     },
     {
       "id": "jav321-script",
