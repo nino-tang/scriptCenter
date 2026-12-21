@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-21T00:54:05.481Z",
+  "sources": [
+    {
+      "id": "example-source",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "示例脚本源",
+      "description": "离线示例，演示脚本头部与索引生成（域名指向 example.com，仅作书写参考）",
+      "path": "scripts/example-source.user.js",
+      "sha256": "d027f7012dbd8c7ee61c18b3d80c6d385c1701d2c1a024b969a2022b382019cb"
+    }
+  ]
+}
