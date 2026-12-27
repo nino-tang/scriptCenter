@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T13:30:23.599Z",
+  "generatedAt": "2026-12-27T03:14:22.682Z",
   "sources": [
     {
       "id": "example-api",
@@ -55,6 +55,33 @@
       "description": "FC2 多资源刮削：JavMenu 详情页取日文原题、发行日期、时长、女优、类别与官方剧照",
       "path": "scripts/fc2-javmenu.user.js",
       "sha256": "fe5634b422cc249166dd9285043ae308fee47d6a914b0408ae2aec56f2b483ff"
+    },
+    {
+      "id": "heyzo-ggjav",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "HEYZO · GGJAV（脚本）",
+      "description": "按 HEYZO 番号搜索并复核详情页，提取标题、演员、类别和封面",
+      "path": "scripts/heyzo-ggjav.user.js",
+      "sha256": "6193221a31ec702ae7b5f58bd75eba8239f08a9ae1d0c82414aa0bcd3bbd40c7"
+    },
+    {
+      "id": "heyzo-javdb",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "HEYZO · JavDB（脚本）",
+      "description": "仅从公开搜索结果中按完整 HEYZO 番号补充标题、发行日期、评分和封面",
+      "path": "scripts/heyzo-javdb.user.js",
+      "sha256": "8aef1a6c1cb820f4b95eda4408c0425b772cd6fd8b941edb9ee1ee63780e7c8c"
+    },
+    {
+      "id": "heyzo-javmenu",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "HEYZO · JavMenu（脚本）",
+      "description": "按 HEYZO 番号直达详情，核对资料卡，提取标题、演员、日期、时长、系列、类别与封面",
+      "path": "scripts/heyzo-javmenu.user.js",
+      "sha256": "036050df90aea11878dd2aade914c355bacebb1a1ea3625f535bbe5fd2193c40"
     },
     {
       "id": "jav321-script",
