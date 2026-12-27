@@ -151,9 +151,10 @@ scriptCenter/
 
 - 清单地址：`https://raw.githubusercontent.com/nino-tang/scriptCenter/main/sources.index.json`
 - 或直接填仓库链接：`https://github.com/nino-tang/scriptCenter`（软件会换算成上面的 raw 地址）
-- 备选镜像（网络不畅时整条替换）：
+- 镜像前缀（推荐填在「镜像前缀（可选）」输入框，主地址网络失败时自动重试，清单和脚本文件都会走镜像）：
+  - `https://gh-proxy.com`（本机实测可用，拼接后为 `https://gh-proxy.com/https://raw.githubusercontent.com/...`）
+- 备选镜像（网络不畅时整条替换清单地址；下载脚本文件仍基于该清单地址所在目录拼接）：
   - `https://cdn.jsdelivr.net/gh/nino-tang/scriptCenter@main/sources.index.json`
-  - `https://gh-proxy.org/https://raw.githubusercontent.com/nino-tang/scriptCenter/main/sources.index.json`
 
 ## 注意事项
 
