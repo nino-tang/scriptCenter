@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T03:46:42.976Z",
+  "generatedAt": "2026-12-30T14:40:46.020Z",
   "sources": [
     {
       "id": "example-api",
@@ -181,6 +181,15 @@
       "description": "PACOPACOMAMA 官方站刮削：movie_details API 取日文标题、发行日期、时长、女优、类别、系列与简介，movie_galleries 取公开高清剧照，附官方封面与预览视频",
       "path": "scripts/paco-official.user.js",
       "sha256": "0dec2b630985dafeb7338cafe469ef6e53ecacc2fcd27003dc6cfe3c58715a11"
+    },
+    {
+      "id": "tokyo-hot",
+      "kind": "script",
+      "version": "1.0.0",
+      "name": "Tokyo Hot · 官方站（脚本）",
+      "description": "按作品番号刮削 Tokyo Hot 的 MA 和 N 系列，核对详情番号后提取日文资料和图片",
+      "path": "scripts/tokyo-hot.user.js",
+      "sha256": "b73722194d803901e8e60522ddf3a2aa3d19281d220df569de4a3119562ba047"
     }
   ]
 }
