@@ -4,7 +4,9 @@
 
 use std::{path::PathBuf, sync::Arc};
 
-use media_scrape::{AvId, HttpClient, HttpConfig, RawMovie, Source, SourceCtx, SourceError};
+use media_scrape::{
+    AssetKind, AvId, HttpClient, HttpConfig, RawMovie, Source, SourceCtx, SourceError,
+};
 use media_scripts::{
     map_source_error, movie_from_output, parse_manifest, source_error_from_script, HostHttp,
     HostHttpError, HttpRequest, HttpResponse, RunLimits, ScriptSource, StaticHttp,
@@ -12,6 +14,8 @@ use media_scripts::{
 
 const SCRIPT: &str = include_str!("../../../scriptCenter/scripts/tokyo-hot.user.js");
 const DETAIL_URL: &str = "https://my.tokyo-hot.com/product/ma0336/?lang=ja";
+const CATALOG_COVER: &str =
+    "https://my.cdn.tokyo-hot.com/media/ma0336/list_image/20180624205243/410x231_default.jpg";
 const SEARCH_URL: &str = "https://my.tokyo-hot.com/product/?q=ma0336&x=0&y=0&lang=ja";
 const CANDIDATE_URL: &str = "https://my.tokyo-hot.com/product/sample-336/";
 const SEARCH: &str = r#"<main id="main">
@@ -179,6 +183,30 @@ async fn n_series_uses_its_own_number_and_has_a_thumbnail_fallback() {
 }
 
 #[tokio::test]
+async fn modern_detail_uses_only_the_matching_catalog_image_as_poster() {
+    let page = detail("ma0336")
+        .replace("https://tokyo-hot.com.other.example/jacket.jpg", "/images/still.jpg?v=2")
+        .replace("//img.tokyo-hot.com/sampleL.jpg", "/media/ma0336/scap/stillL.jpg")
+        .replace("</main>", &format!(r#"</main>
+            <video poster="/images/player.jpg"></video>
+            <div data-sample-player data-content-id="n0336" data-poster="/media/n0336/list_image/cover.jpg"></div>
+            <div data-sample-player data-content-id="ma0336" data-poster="/media/n0336/list_image/cover.jpg"></div>
+            <div data-sample-player data-content-id="ma0336" data-poster="{CATALOG_COVER}"></div>"#));
+    let pages = StaticHttp::new().with_route(DETAIL_URL, 200, &page);
+    let movie = replay("ma0336", pages).await.unwrap();
+    assert_eq!(movie.assets.len(), 2);
+    assert_eq!(movie.assets[0].kind, AssetKind::Poster);
+    assert_eq!(movie.assets[0].url, CATALOG_COVER);
+    assert_eq!(movie.assets[1].kind, AssetKind::Still);
+
+    let page = page.replace(CATALOG_COVER, "/media/ma0336/scap/preview.jpg");
+    let pages = StaticHttp::new().with_route(DETAIL_URL, 200, page);
+    let movie = replay("ma0336", pages).await.unwrap();
+    assert_eq!(movie.assets.len(), 1);
+    assert_eq!(movie.assets[0].kind, AssetKind::Still);
+}
+
+#[tokio::test]
 #[ignore = "访问 Tokyo Hot 官网"]
 async fn live_ma0336() {
     let ctx = SourceCtx::new(
@@ -193,7 +221,24 @@ async fn live_ma0336() {
     assert_eq!(movie.release_date.as_deref(), Some("2018-09-10"));
     assert_eq!(movie.duration_min, Some(67));
     assert!(movie.title.is_some());
-    assert!(!movie.assets.is_empty());
-    println!("MA-0336 matched, with {} image assets", movie.assets.len());
-    println!("detail request: {:?}", movie.assets[0].referer);
+    let posters: Vec<_> = movie
+        .assets
+        .iter()
+        .filter(|asset| asset.kind == AssetKind::Poster)
+        .collect();
+    assert_eq!(posters.len(), 1);
+    assert_eq!(posters[0].url, CATALOG_COVER);
+    let stills: Vec<_> = movie
+        .assets
+        .iter()
+        .filter(|asset| asset.kind == AssetKind::Still)
+        .collect();
+    assert_eq!(stills.len(), 5);
+    assert!(stills
+        .iter()
+        .all(|asset| asset.url.contains("/media/ma0336/scap/")));
+    println!(
+        "MA-0336 matched with the official catalog image and {} gallery stills",
+        stills.len()
+    );
 }

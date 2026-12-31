@@ -1,7 +1,7 @@
 // ==UserScript==
 // @id          tokyo-hot
 // @name        Tokyo Hot · 官方站（脚本）
-// @version     1.0.0
+// @version     1.0.1
 // @author      media-studio
 // @description 按作品番号刮削 Tokyo Hot 的 MA 和 N 系列，核对详情番号后提取日文资料和图片
 // @sourceType  scraper
@@ -121,17 +121,32 @@ function detail(ctx, page, code, dvdId) {
   const title = text("#main .contents > h2") || clean(attr('meta[property="og:title"]', "content"));
   if (!title) throw new Error("E_PARSE: Tokyo Hot 详情缺少标题");
 
+  const gallery = select('#main a[rel="cap"][href]');
+  const stills = [...new Set(gallery.map(node => absoluteSiteUrl(node.attrs.href, page.url))
+    .filter(Boolean))];
+  const galleryThumbnails = select('#main a[rel="cap"] img')
+    .flatMap(node => [node.attrs.src, node.attrs["data-original"]])
+    .map(value => absoluteSiteUrl(value, page.url)).filter(Boolean)
+  const imagePath = url => url.split(/[?#]/)[0];
+  const stillPaths = new Set(stills.concat(galleryThumbnails).map(imagePath));
+  const coverUrl = value => {
+    const url = absoluteSiteUrl(value, page.url);
+    if (!url) return null;
+    const path = imagePath(url);
+    return /\/scap\//i.test(path) || stillPaths.has(path) ? null : url;
+  };
   const packageImages = select("#main li.package a[href]")
-    .map(node => absoluteSiteUrl(node.attrs.href, page.url)).filter(Boolean);
+    .map(node => coverUrl(node.attrs.href)).filter(Boolean);
+  // 新版详情从播放器标记公开同一作品的目录图，目录页也使用该 list_image。
+  const catalogCover = select("[data-sample-player][data-content-id][data-poster]")
+    .filter(node => siteCode(node.attrs["data-content-id"]) === code)
+    .map(node => coverUrl(node.attrs["data-poster"]))
+    .find(url => url && imagePath(url).toLowerCase().includes("/media/" + code + "/list_image/"));
   const poster = packageImages.find(url => /(?:L\.jpg(?:[?#]|$)|jacket)/i.test(url)) ||
-    absoluteSiteUrl(attr("#main video[poster], #main dl8-video[poster]", "poster"), page.url) ||
     packageImages.find(url => /(?:vb?\.jpg(?:[?#]|$)|package)/i.test(url)) ||
-    absoluteSiteUrl(attr("#main li.package img[src]", "src"), page.url);
-  const stills = [...new Set(select('#main a[rel="cap"][href]')
-    .map(node => absoluteSiteUrl(node.attrs.href, page.url))
-    .filter(url => url && url !== poster))].slice(0, 20);
+    catalogCover || coverUrl(attr("#main li.package img[src]", "src"));
   const assets = poster ? [{ kind: "poster", url: poster, referer: page.url }] : [];
-  for (const url of stills) assets.push({ kind: "still", url, referer: page.url });
+  for (const url of stills.slice(0, 20)) assets.push({ kind: "still", url, referer: page.url });
 
   return {
     dvdId,

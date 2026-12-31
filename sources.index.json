@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T14:43:06.387Z",
+  "generatedAt": "2026-12-31T03:20:05.083Z",
   "sources": [
     {
       "id": "example-api",
@@ -185,11 +185,11 @@
     {
       "id": "tokyo-hot",
       "kind": "script",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "name": "Tokyo Hot · 官方站（脚本）",
       "description": "按作品番号刮削 Tokyo Hot 的 MA 和 N 系列，核对详情番号后提取日文资料和图片",
       "path": "scripts/tokyo-hot.user.js",
-      "sha256": "b73722194d803901e8e60522ddf3a2aa3d19281d220df569de4a3119562ba047"
+      "sha256": "8a2353138401119557f8c218db4e1094fb6d85c9420d190ab119d2709658e42d"
     }
   ]
 }
