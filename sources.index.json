@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T03:20:58.745Z",
+  "generatedAt": "2027-01-01T16:27:28.342Z",
   "sources": [
     {
       "id": "example-api",
@@ -39,6 +39,15 @@
       "sha256": "c3eabbf96a9350a0893602fb637f838c2a03ef47cd477254bf65226f2485e7aa"
     },
     {
+      "id": "fc2-iqqtv",
+      "kind": "script",
+      "version": "1.1.0",
+      "name": "FC2 · iQQTV + JAVBIT（免登录高清封面）",
+      "description": "针对 JavDB 需登录、GGJAV/JavCup 漏收的 FC2 番号：iQQTV 优先精确匹配取官方 DVD 封面、日文标题、販売日、时长、标签与剧照，JAVBIT 补全卖家原标题与评分（含墙钟预算守卫，严格区分网络超时与未收录）。",
+      "path": "scripts/fc2-iqqtv.user.js",
+      "sha256": "6f0da9b506d60c105fb42c35534c7710628234d75551c643a2c43e5a74208ed1"
+    },
+    {
       "id": "fc2-javcup",
       "kind": "script",
       "version": "1.0.0",
@@ -66,15 +75,6 @@
       "sha256": "6193221a31ec702ae7b5f58bd75eba8239f08a9ae1d0c82414aa0bcd3bbd40c7"
     },
     {
-      "id": "heyzo-javdb",
-      "kind": "script",
-      "version": "1.0.0",
-      "name": "HEYZO · JavDB（脚本）",
-      "description": "仅从公开搜索结果中按完整 HEYZO 番号补充标题、发行日期、评分和封面",
-      "path": "scripts/heyzo-javdb.user.js",
-      "sha256": "8aef1a6c1cb820f4b95eda4408c0425b772cd6fd8b941edb9ee1ee63780e7c8c"
-    },
-    {
       "id": "heyzo-javmenu",
       "kind": "script",
       "version": "1.0.0",
@@ -93,24 +93,6 @@
       "sha256": "cc17ed231017cd189cbe5d447f5af8a10fa34f97659ed15be69ede33fe61d443"
     },
     {
-      "id": "javdb-script",
-      "kind": "script",
-      "version": "1.0.0",
-      "name": "JavDB（脚本）",
-      "description": "JavDB 刮削源脚本：由 mediaStudio 内置 JavDB 适配器抽出，支持搜索页精确匹配番号并解析详情页",
-      "path": "scripts/javdb-script.user.js",
-      "sha256": "cb7b71e9d164f45adee6901b9a24589ffdf96768bc786c1080fccb5d97502755"
-    },
-    {
-      "id": "javlibrary-script",
-      "kind": "script",
-      "version": "1.0.0",
-      "name": "JavLibrary（脚本）",
-      "description": "JavLibrary 刮削源脚本：识别码搜索精确匹配番号 → 详情页字段（识别码/发行日期/长度/导演/制作商/发行商/评分/类别/演员）、海报与剧照",
-      "path": "scripts/javlibrary-script.user.js",
-      "sha256": "8c1e28055c6d4527246a6965fa8da8ccae80bd1245c63753a40d81bdd5ee9696"
-    },
-    {
       "id": "legsjapan-ggjav",
       "kind": "script",
       "version": "1.0.0",
@@ -127,15 +109,6 @@
       "description": "LEGSJAPAN 多资源刮削：JavCup 搜索下划线番号（LEGSJAPAN_909）并解析详情页演出者与系列",
       "path": "scripts/legsjapan-javcup.user.js",
       "sha256": "f4c9e3a436935f24ce6d41800014df2a999b9e80e341bc4d2dd5ae627fe4ae07"
-    },
-    {
-      "id": "legsjapan-javdb",
-      "kind": "script",
-      "version": "1.0.0",
-      "name": "LEGSJAPAN · JavDB（脚本）",
-      "description": "LEGSJAPAN 多资源刮削：JavDB 搜索页按番号精确匹配，取中文标题、发行日期、评分与封面图",
-      "path": "scripts/legsjapan-javdb.user.js",
-      "sha256": "f3e4df76e47f182d3fa523133679b9e1780ecd9cf46786a9984e8920708c4368"
     },
     {
       "id": "legsjapan-official",

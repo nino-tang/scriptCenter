@@ -21,9 +21,8 @@ scriptCenter/
 ├─ scripts/                          ← 爬虫脚本（*.user.js）
 │  ├─ README.md                      ← 脚本编写规则（UserScript 头 / ctx / 错误码）
 │  ├─ example-crawler.user.js        ← 示例（导入向导模板 crawler.user.js 副本）
-│  ├─ javdb-script.user.js           ← JavDB（内置 JavDB 适配器抽出的脚本源，id: javdb-script）
 │  ├─ jav321-script.user.js          ← Jav321（内置 Jav321 适配器抽出的脚本源，id: jav321-script）
-│  └─ javlibrary-script.user.js      ← JavLibrary（按站点页面结构新写的脚本源，id: javlibrary-script）
+│  └─ fc2-iqqtv.user.js              ← FC2（iQQTV + JAVBIT 免登录高清封面，id: fc2-iqqtv）
 └─ rules/                            ← 规则源（*.source.json）
    ├─ README.md                      ← 规则编写规则（HTML / API / 清洗器 / 错误码）
    ├─ example-html.source.json       ← 示例（导入向导模板 html.source.json 副本）
@@ -34,14 +33,11 @@ scriptCenter/
 
 | 脚本 | `id` | 对应内置源 | 说明 |
 |---|---|---|---|
-| `scripts/javdb-script.user.js` | `javdb-script` | `javdb`（`crates/scrape/src/sources/javdb.rs`） | GET 搜索页按番号精确匹配（字母数字大写后相等）→ 详情面板字段、封面、剧照（≤ 20 张）；`@supports standard,fc2`，`@priority 10`，`@interval 2000` |
 | `scripts/jav321-script.user.js` | `jav321-script` | `jav321`（`crates/scrape/src/sources/jav321.rs`） | POST `/search`（`sn=番号`）解析详情面板字段、海报、fanart、预览视频；`@supports standard,amateur,date_code,heyzo,tokyo_hot,kin8`，`@priority 30`，`@interval 2000` |
-| `scripts/javlibrary-script.user.js` | `javlibrary-script` | 内置 `javlibrary`（当前 `Blocked 403`，无适配器） | `GET /{lang}/vl_searchbyid.php?keyword=番号` 精确匹配 `.video .id`（目标未写零兼容站点补零，目标带零严格）→ 详情页 `#video_info` 字段（识别码/发行日期/长度/导演/制作商/发行商/评分/类别/演员）、`#video_jacket_img` 海报、`div.previewthumbs a` 剧照（≤20）；`@supports standard`，`@priority 90`，`@interval 3000` |
+| `scripts/fc2-iqqtv.user.js` | `fc2-iqqtv` | 免登录 FC2 专用补充 | iQQTV（`search.php?kw=纯数字` → `player.php`）严格精确匹配取官方 DVD 封面、日文标题、販売日、全片时长、标签与剧照，JAVBIT 直链补卖家原标题与 5 分制评分；9 秒墙钟预算守卫，严格区分网络超时与未收录；`@supports fc2`，`@priority 4` |
 
-- `javlibrary-script` 注意：JavLibrary 套 Cloudflare 人机验证（`Just a moment...`），普通 HTTP 客户端常被 403 挑战拦截（内置源也因此标记 403 Blocked）；脚本会明确抛 `E_BLOCKED`，需在可直连的网络、可用镜像（`ctx.config.mirrors[0]`，自定义域名要补进 `@domain`）或完成验证的出口上使用。
-
-- 脚本 `id` 刻意不与内置源同名：软件注册动态源时拒绝覆盖内置 ID（`javdb` / `jav321` 受保护），同名会注册失败。
-- 两个脚本均已用内置适配器的离线 fixture（IPX-535 / SSIS-001 / 搜索未命中）跑通脚本沙箱 `fetchMovie` → `RawMovie` 映射；站点改版时同步修改脚本并递增 `@version`。
+- 脚本 `id` 刻意不与内置源同名：软件注册动态源时拒绝覆盖内置 ID（`jav321` 受保护），同名会注册失败。
+- `jav321-script` 已用内置适配器的离线 fixture（IPX-535 / SSIS-001 / 搜索未命中）跑通脚本沙箱 `fetchMovie` → `RawMovie` 映射；站点改版时同步修改脚本并递增 `@version`。
 - 支持 `ctx.config.mirrors[0]` 自定义站点根、`ctx.config.referer` 自定义 Referer；自定义镜像域名需自行补到 `@domain`。
 
 ## 编写一个源
@@ -162,3 +158,4 @@ scriptCenter/
 - 远端只提供源文件；软件不会因为远端变化而自动启用新源、删除本地源或修改本地启停 / 优先级 / 配置。
 - GitHub raw 有约 5 分钟 CDN 缓存，刚推送完立刻在软件里检查可能还是旧清单，稍等再试。
 - 没有 `@sourceType scraper` + `@apiVersion 1` + `@entry` 的 `.user.js` 不是刮削源（旧式脚本只能在脚本面板独立试跑），`build-index.mjs` 会直接报错。
+- 已下线脚本：`javdb-script`、`heyzo-javdb`、`legsjapan-javdb`（JavDB 搜索/详情需登录，未登录返回 401）与 `javlibrary-script`（Cloudflare 人机验证拦截）已移除；FC2 番号请使用免登录的 `fc2-iqqtv`。

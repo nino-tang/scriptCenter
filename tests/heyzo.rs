@@ -9,7 +9,7 @@ use media_scripts::{parse_manifest, RunLimits, Sandbox, ScriptSource, StaticHttp
 use serde_json::{json, Value};
 use std::{path::Path, sync::Arc, time::Duration};
 
-const SITES: [&str; 3] = ["javmenu", "ggjav", "javdb"];
+const SITES: [&str; 2] = ["javmenu", "ggjav"];
 fn script(site: &str) -> (ScriptSource, String) {
     let id = format!("heyzo-{site}");
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -36,11 +36,6 @@ fn pages(site: &str, code: &str, found: &str) -> StaticHttp {
             .with_route("https://ggjav.com/main/video?id=1",200,
             format!(r#"<h2 class="title_text">{code} Sample A A</h2><div class="meta_block">
             <div class="video_number">{found}</div><div class="model_name">A</div></div><aside>{code}</aside>"#)),
-        "javdb" => http.with_route(format!("https://javdb.com/search?q={code}"),200,
-            format!(r#"<div class="toolbar"></div><div class="movie-list">
-            <div class="item"><a class="box" href="/v/a" title="Other"><div class="video-title"><strong>{code}1</strong></div><div class="meta">2001-01-01</div></a></div>
-            <div class="item"><a class="box" href="/v/b" title="Sample"><div class="video-title"><strong>{found}</strong></div>
-            <div class="score"><span class="value">4.69分</span></div></a></div></div><aside>{code}</aside>"#)),
         _ => unreachable!()
     }
 }
@@ -73,10 +68,6 @@ fn exact_ids_and_isolated_fields() {
                     assert_eq!(r["actresses"], json!(["A"]));
                 }
                 "ggjav" => assert_eq!(r["actresses"], json!(["A"])),
-                "javdb" => {
-                    assert_eq!(r["rating"], 4.69);
-                    assert!(r["releaseDate"].is_null());
-                }
                 _ => unreachable!(),
             }
         }
@@ -88,7 +79,6 @@ fn reject_wrong_ids_and_blocked_pages() {
     for (site, url) in SITES.into_iter().zip([
         "https://javmenu.com/zh/HEYZO-1500",
         "https://ggjav.com/main/search?string=heyzo-1500",
-        "https://javdb.com/search?q=HEYZO-1500",
     ]) {
         for input in ["ABC-1500", "HEYZO-15000", "HEYZO-15", "HEYZO-1500A"] {
             assert!(run(site, input, StaticHttp::new())
@@ -144,9 +134,7 @@ async fn check_live() {
         assert_eq!(raw.dvd_id.as_deref(), Some("HEYZO-1500"));
         assert!(raw.title.unwrap().contains("アフター6"));
         assert!(raw.assets.iter().any(|a| a.url.starts_with("https://")));
-        if site != "javdb" {
-            assert!(raw.actresses.iter().any(|a| a == "葵千恵"));
-        }
+        assert!(raw.actresses.iter().any(|a| a == "葵千恵"));
         if site != "ggjav" {
             assert_eq!(raw.release_date.as_deref(), Some("2017-05-28"));
         }
@@ -210,5 +198,5 @@ async fn check_live() {
     assert_eq!(merged.release_date.as_deref(), Some("2017-05-28"));
     assert!(merged.rating.is_some());
     assert_eq!(result.candidates[0].source_id, "heyzo-ggjav");
-    assert_eq!(result.candidates[1].source_id, "heyzo-javdb");
+    assert!(result.candidates.iter().all(|c| c.source_id != "heyzo-javdb"));
 }
